@@ -196,7 +196,8 @@ def load_images():
     """
     images = []
 
-    for path in sorted(Path(IMAGE_DIR).iterdir()):
+    #rglob also looks inside images/calibration and images/test
+    for path in sorted(Path(IMAGE_DIR).rglob("*")):
         if path.suffix.lower() not in [
             ".jpg", ".jpeg", ".png"
         ]:
